@@ -1,0 +1,19 @@
+# Entornos virtuales
+venv_facial/
+venv/
+env/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+
+# Datos biométricos
+Data/
+*.npy
+
+# Configuración de editores
+.vscode/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
