@@ -33,3 +33,47 @@ process_face = lambda face, frame: (
         )
     )(*recognize_face(cv2.cvtColor(frame[face[1]:face[1]+face[3], face[0]:face[0]+face[2]], cv2.COLOR_BGR2RGB)))
 )(face)
+
+
+
+
+
+
+# Procesar todos los rostros detectados
+process_faces = lambda faces, frame: list(map(lambda face: process_face(face, frame), faces))
+
+
+# Procesar un cuadro de video
+process_frame = lambda cap, face_cascade: (
+    lambda ret, frame: (
+        lambda faces: (
+            process_faces(faces, frame),
+            cv2.imshow('Reconocimiento Facial', frame),
+            ret
+        )
+    )(face_cascade.detectMultiScale(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), 1.3, 5)) if ret else None
+)(*cap.read())
+
+
+# Flujo recursivo de video
+process_video = lambda cap, face_cascade: (
+    process_video(cap, face_cascade) if process_frame(cap, face_cascade) and cv2.waitKey(1) & 0xFF != 27 else None
+)
+
+
+# Función principal
+main = lambda: (
+    lambda cap, face_cascade: (
+        process_video(cap, face_cascade),
+        cap.release(),
+        cv2.destroyAllWindows()
+    )
+)(cv2.VideoCapture(0, cv2.CAP_DSHOW), cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'))
+
+
+# Ejecutar el programa
+if __name__ == '__main__':
+    main()
+
+
+
