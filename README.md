@@ -41,7 +41,7 @@ Estos archivos constituyen los datos que utilizará posteriormente el reconocedo
 
 ### 3. Reconocimiento facial en tiempo real
 
-Mediante el archivo `reconocer.py`, el sistema utiliza la cámara web para detectar rostros y compararlos con los embeddings generados durante el entrenamiento.
+Mediante el archivo `enreconocer.py`, el sistema utiliza la cámara web para detectar rostros y compararlos con los embeddings generados durante el entrenamiento.
 
 El proceso consiste en:
 
@@ -77,7 +77,7 @@ reconocimiento-facial/
 │
 ├── capturandoRostros.py
 ├── entrenador.py
-├── reconocer.py
+├── enreconocer.py
 │
 ├── embeddings.npy
 ├── labels.npy
@@ -173,7 +173,7 @@ El programa procesará las imágenes y generará los archivos necesarios para el
 Finalmente, ejecutar:
 
 ```bash
-python reconocer.py
+python enreconocer.py
 ```
 
 El sistema abrirá la cámara web y comenzará a detectar e identificar los rostros registrados.
